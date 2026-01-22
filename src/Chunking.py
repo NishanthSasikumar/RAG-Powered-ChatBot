@@ -1,26 +1,13 @@
-# Step 1: Read the text file
-with open("Data/Admission.txt", "r", encoding="utf-8") as file:
-    text = file.read()
-
-# Step 2: Split text by heading marker ###
-raw_chunks = text.split("###")
-
-# Step 3: Clean and store valid chunks
-chunks = []
-
-for chunk in raw_chunks:
-    chunk = chunk.strip()
-
-    if chunk:  # ignore empty chunks
-        chunks.append(chunk)
-
-# # Step 4: Verify chunks
-# print(f"Total chunks created: {len(chunks)}\n")
-
-# for i, chunk in enumerate(chunks, start=1):
-#     print(f"---- Chunk {i} ----")
-#     print(chunk)
-#     print("\n")
+import os
 def get_chunks():
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    file_path = os.path.join(current_dir, "..", "Data", "Admission.txt")
+    with open(file_path, "r", encoding="utf-8") as file:
+        text = file.read()
+    raw_chunks = text.split("###")
+    chunks = []
+    for chunk in raw_chunks:
+        chunk = chunk.strip()
+        if  (chunk):
+            chunks.append(chunk)
     return chunks
-
