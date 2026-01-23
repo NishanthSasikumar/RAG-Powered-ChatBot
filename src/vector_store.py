@@ -1,10 +1,12 @@
 import chromadb
 from chromadb.config import Settings
 from Embedding import get_embeddings
+from prompt import build_prompt
+from llm import generate_answer
 
 client = chromadb.Client(
     Settings(
-        direc="chroma_db"
+        persist_directory="chroma_db"
     )
 )
 
@@ -17,20 +19,56 @@ def store_vectors():
     ids = [f"chunk_{i}" for i in range(len(chunks))]
 
     collection.add(
-        docs=chunks,
-        embed=embeddings,
-        ids=ids
+    documents=chunks,
+    embeddings=embeddings,
+    ids=ids)
+
+def debug_query(query,k):
+    res = collection.query(
+    query_texts=[query],
+    n_results=k
+    )
+    return res
+
+ANSWERABILITY_THRESHOLD = 0.85
+
+def is_answerable(retrieval_result):
+    dis = retrieval_result["distances"][0]
+
+    if not dis:
+        return False
+
+    best_distance = min(dis)
+
+    return best_distance < ANSWERABILITY_THRESHOLD
+
+def debug_retrieval(query, k=5):
+    res = collection.query(
+        query_texts=[query],
+        n_results=k
     )
 
-def debug_query(query):
-    res = collection.query(
-        qry_txt=[query],
-        n_res=3
-    )
-    print("\nQuery Results:")
-    print(res)
+    docs = res["documents"][0]
+    dis = res["distances"][0]
+
+    print("\nQUERY:", query)
+    for i, (d, doc) in enumerate(zip(dis, docs)):
+        print(f"Rank {i+1} | Distance: {d:.4f} | Preview: {doc[:60]}")
+
+    return dis
+
 
 if __name__ == "__main__":
     store_vectors()
-    query = input("Ask your question: ")
-    debug_query(query) 
+    qry = input("Ask your question: ")
+    res = debug_query(qry,k=3)
+    if not is_answerable(res):
+        print("\nAnswer:\n")
+        print("Sorry, the information is not available in the provided data.")
+    else:
+        context_chunks = res["documents"][0]
+        prompt = build_prompt(context_chunks, qry)
+        print(prompt)
+        answer = generate_answer(prompt)
+        print("\nAnswer:\n")
+        print(answer)
