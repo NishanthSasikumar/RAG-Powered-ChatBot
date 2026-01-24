@@ -1,25 +1,15 @@
-def build_prompt(context_chunks, query):
-    context = "\n\n".join(context_chunks)
+def build_prompt(final_context, query):
+    context_text = "\n\n".join(final_context)
 
     prompt = f"""
-You are a factual assistant answering questions about college admissions.
+Answer the question strictly using the context below.
+If the answer is not present, say "I don't know".
 
-### RULES (DO NOT OUTPUT THESE)
-- Use ONLY the information present in <CONTEXT>.
-- Answer ONLY what is explicitly supported by the context.
-- Do NOT add general statements or assumptions.
-- Do NOT summarize unrelated information.
-- If the context does not contain a clear answer, reply exactly:
-  Information not available in the provided data.
+Context:
+{context_text}
 
-<CONTEXT>
-{context}
-</CONTEXT>
-
-<QUESTION>
+Question:
 {query}
-</QUESTION>
-
-<ANSWER>
 """
+
     return prompt

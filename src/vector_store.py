@@ -3,7 +3,7 @@ from chromadb.config import Settings
 from Embedding import get_embeddings
 from prompt import build_prompt
 from llm import generate_answer
-
+from re_ranking import rerank_chunks
 client = chromadb.Client(
     Settings(
         persist_directory="chroma_db"
@@ -30,7 +30,7 @@ def debug_query(query,k):
     )
     return res
 
-ANSWERABILITY_THRESHOLD = 0.85
+ANSWERABILITY_THRESHOLD = 0.87
 
 def is_answerable(retrieval_result):
     dis = retrieval_result["distances"][0]
@@ -58,17 +58,24 @@ def debug_retrieval(query, k=5):
     return dis
 
 
+
 if __name__ == "__main__":
     store_vectors()
-    qry = input("Ask your question: ")
-    res = debug_query(qry,k=3)
-    if not is_answerable(res):
-        print("\nAnswer:\n")
-        print("Sorry, the information is not available in the provided data.")
-    else:
-        context_chunks = res["documents"][0]
-        prompt = build_prompt(context_chunks, qry)
-        print(prompt)
-        answer = generate_answer(prompt)
-        print("\nAnswer:\n")
-        print(answer)
+    while(True):
+        qry = input("Ask your question: ")
+        if qry.lower() == "exit":
+            break
+        res = debug_query(qry,k=6)
+        if not is_answerable(res):
+            print("\nAnswer:\n")
+            print(debug_retrieval(qry))
+            print("Sorry, the information is not available in the provided data.")
+        else:
+            print(debug_retrieval(qry))
+            context_chunks = res["documents"][0]
+            final_context = rerank_chunks(qry,context_chunks,3)
+            prompt = build_prompt(final_context, qry)
+            print(prompt)
+            answer = generate_answer(prompt)
+            print("\nAnswer:\n")
+            print(answer)

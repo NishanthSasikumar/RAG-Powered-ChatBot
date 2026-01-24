@@ -1,85 +1,49 @@
-###Admission Overview:
-Admissions are conducted every academic year for Undergraduate (UG) and Postgraduate (PG) programs. Candidates must meet eligibility criteria, submit required documents, and complete the admission process within the given deadlines.
 
-###Courses Offered:
-    Undergraduate (UG) Programs
-        B.Tech / B.E
-        B.Sc
-        B.Com
-        B.A
-        BCA
-        BBA
-    Postgraduate (PG) Programs
-        M.Tech / M.E
-        M.Sc
-        M.Com
-        M.A
-        MCA
-        MBA
 
-###Eligibility Criteria:
-    UG Eligibility
-        Must have passed 10+2 (Higher Secondary) from a recognized board
-        Minimum 50% aggregate marks
-        Required subjects depend on the course
-        (Example: Maths & Physics for Engineering)
-    PG Eligibility
-        Must have a relevant undergraduate degree
-        Minimum 50% aggregate marks
-        Some programs may require entrance exams or interviews
+###Courses for UG students or undergraduate students:
+    B.Tech / B.E,B.Sc,B.Com,B.A,BCA,BBA
+
+
+
+###Eligibility for UG:
+    Must have passed 10+2 (Higher Secondary) from a recognized board,Minimum 50% aggregate marks,Required subjects depend on the course
+
+
 
 ###Admission Process:
-1.Visit the college admission portal
-2.Fill out the online application form
-3.Upload required documents
-4.Pay the application fee
-5.Attend entrance test / interview (if applicable)
-6.Merit list announcement
-7.Document verification
-8.Fee payment and confirmation
-9.Admission confirmation
+1.Visit the college admission portal,2.Fill out the online application form,3.Upload required documents,4.Pay the application fee,5.Attend entrance test / interview (if applicable),6.Merit list announcement,7.Document verification,8.Fee payment and confirmation,9.Admission confirmation
 
-###Required Documents:
-    For UG Admissions
-        10th Mark Sheet
-        12th Mark Sheet
-        Transfer Certificate (TC)
-        Conduct Certificate
-        Community / Caste Certificate (if applicable)
-        Income Certificate (if applicable)
-        Passport-size photographs
-        Aadhaar Card / ID proof
-    For PG Admissions
-        UG Degree Certificate
-        All Semester Mark Sheets
-        Transfer Certificate
-        Conduct Certificate
-        Entrance Exam Scorecard (if applicable)
-        Passport-size photographs
-        Aadhaar Card / ID proof
-
-###Application Fee:
-UG Programs: ₹500 – ₹1000
-PG Programs: ₹700 – ₹1500
-(Fee is non-refundable)
+###Documents For UG student for admission
+    10th Mark Sheet,12th Mark Sheet,Transfer Certificate (TC),Conduct Certificate,Community / Caste Certificate (if applicable),Income Certificate (if applicable),Passport-size photographs,Aadhaar Card / ID proof
 
 
-###Admission Important Dates:
+###Application Fee for UG student:
+    ₹500 – ₹1000
+    
+
+
+###Admission Dates:
 Application Start Date: May
 Application End Date: June
 Merit List Release: July
 Counseling & Admission: July – August
 Academic Year Begins: August
 
+###criteria for Selection:
+Academic marks,Entrance exam score (if applicable),Reservation rules as per government norms
 
-###Merit List & Selection:
-Selection is based on:
-Academic marks
-Entrance exam score (if applicable)
-Reservation rules as per government norms
+###Email:admissions@college.edu
 
-###Contact & Support
-Admission Office: College Campus
-Email: admissions@college.edu
-Phone: +91-XXXXXXXXXX
-Working Hours: Monday – Friday (9:00 AM – 5:00 PM)
+###contact number: +91-1234567890
+
+###Working Hours: Monday – Friday (9:00 AM – 5:00 PM)
+
+
+###courses of PG students or Postgraduate students: 
+    M.Tech / M.E,M.Sc,M.Com,M.A,MCA,MBA
+###Eligibility criteria for PG:
+    Must have a relevant undergraduate degree,Minimum 50% aggregate marks,Some programs may require entrance exams or interviews
+###Documents For PG student for Admissions
+    Undergraduate Degree Certificate,All Semester Mark Sheets,Transfer Certificate,Conduct Certificate,Entrance Exam Scorecard (if applicable),Passport-size photographs,Aadhaar Card / ID proof
+###Application Fee for PG student:
+    ₹700 – ₹1500(Fee is non-refundable)
