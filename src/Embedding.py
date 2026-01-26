@@ -7,3 +7,5 @@ def get_embeddings():
     return chk, embed
 if __name__ == "__main__":
     chunks, embeddings = get_embeddings()
+
+
