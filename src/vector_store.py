@@ -10,7 +10,7 @@ client = chromadb.Client(
         persist_directory="chroma_db"
     )
 )
-
+    
 collection = client.get_or_create_collection(
     name="clg_adm"
 )
