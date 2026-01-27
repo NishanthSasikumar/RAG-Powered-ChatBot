@@ -47,3 +47,10 @@ Learned that:
     Verification is done via querying, not visual inspection.
 
 Vector Query Testing
+    After storing all text chunks as vectors in ChromaDB, vector query testing was performed to verify that the retrieval process
+was working as expected. A sample user question was converted into an embedding and used to query the vector database
+
+Prompt Construction
+
+    Once the relevant chunks were retrieved from the vector database, the next step was prompt construction for the language
+model.Instead of sending only the user’s question to the LLM, the retrieved chunks were added as contextual information in the prompt.This grounded the model’s response in the actual data rather than allowing it to generate answers purely from general knowledge.
