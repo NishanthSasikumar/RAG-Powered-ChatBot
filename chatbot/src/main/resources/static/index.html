@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>College Website</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding : 20px
+        }
+
+        header {
+            background: #1976d2;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .content {
+    padding: 90px 30px;
+    max-width: 700px;
+    margin-left: 80px;
+}
+
+
+
+        .content h2 {
+            color: #1976d2;
+        }
+
+        .chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1976d2;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .chatbox {
+            position: fixed;
+            bottom: 80px;
+            right: 40px;
+            width: 320px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #1976d2;
+            color: white;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .chat-body {
+            padding: 10px;
+            height: 260px;
+            overflow-y: auto;
+            background: #f9fafb;
+            font-size: 13px;
+        }
+
+        .msg {
+            margin-bottom: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            max-width: 80%;
+        }
+
+        .user {
+            background: #1976d2;
+            color: white;
+            margin-left: auto;
+        }
+
+        .bot {
+            background: #e0e0e0;
+        }
+
+        .chat-footer {
+            display: flex;
+            padding: 8px;
+            border-top: 1px solid #ddd;
+        }
+
+        input {
+            flex: 1;
+            padding: 6px;
+            font-size: 13px;
+        }
+
+        button {
+            margin-left: 6px;
+            padding: 6px 10px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>KIT - Kalaignarkarunanidhi Institute of Technology</h2>
+    <p>Welcome to our official website</p>
+</header>
+
+<div class="content">
+    <h2>About Our College</h2>
+    <p>
+    ABC College provides quality education and supports student innovation.
+    The institution focuses on academic excellence, practical learning,
+    and overall student development. Students are encouraged to participate
+    in technical, cultural, and extracurricular activities.
+</p>
+
+<p>
+    This website is designed to help students access important college
+    information easily. The integrated college chatbot assists students
+    by answering common questions related to academics, attendance,
+    and general college policies.
+</p>
+<h2>Academic Programs</h2>
+<p>
+    ABC College offers undergraduate and postgraduate programs
+    across various engineering disciplines. The curriculum is
+    designed to balance theory and practical knowledge.
+</p>
+
+<h2>Campus Life</h2>
+<p>
+    The college campus provides a positive learning atmosphere with
+    academic, cultural, and technical activities. Students are encouraged
+    to participate in clubs, events, and workshops.
+</p>
+
+
+</div>
+
+<div class="chatbox" id="chatbox">
+    <div class="chat-header">College Chatbot</div>
+    <div class="chat-body" id="chatBody">
+        <div class="msg bot">Hi! Ask me about our college.</div>
+    </div>
+    <div class="chat-footer">
+        <input type="text" id="question" placeholder="Type here..." />
+        <button onclick="ask()">Send</button>
+    </div>
+</div>
+
+<script>
+
+
+async function ask() {
+    const input = document.getElementById("question");
+    const chatBody = document.getElementById("chatBody");
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    const userMsg = document.createElement("div");
+    userMsg.className = "msg user";
+    userMsg.innerText = question;
+    chatBody.appendChild(userMsg);
+
+    input.value = "";
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    const botMsg = document.createElement("div");
+    botMsg.className = "msg bot";
+    botMsg.innerText = "Thinking...";
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    try {
+        const response = await fetch("/chat/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question })
+        });
+
+        const data = await response.json();
+        botMsg.innerText = data.answer;
+
+    } catch (e) {
+        botMsg.innerText = "Server error.";
+    }
+}
+</script>
+
+</body>
+</html>

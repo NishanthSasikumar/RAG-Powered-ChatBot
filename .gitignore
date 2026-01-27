@@ -1,0 +1,12 @@
+
+chatbot/target/
+*.log
+.classpath
+.project
+.settings/
+.vscode/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+Thumbs.db
